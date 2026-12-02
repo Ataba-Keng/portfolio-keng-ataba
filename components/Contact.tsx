@@ -1,5 +1,5 @@
 import Reveal from "./Reveal";
-import { GitHubIcon, LinkedInIcon, MailIcon } from "./icons";
+import { GitHubIcon, LinkedInIcon, PhoneIcon } from "./icons";
 type Socials = { email: string; github: string; linkedin: string; phone: string };
 
 export default function Contact({ socials }: { socials: Socials }) {
@@ -50,7 +50,7 @@ export default function Contact({ socials }: { socials: Socials }) {
               href: `tel:${socials.phone.replace(/\s/g, "")}`,
               label: "Téléphone",
               sub: socials.phone,
-              icon: <MailIcon className="h-5 w-5" />,
+              icon: <PhoneIcon className="h-5 w-5" />,
               hover: "hover:border-coral hover:text-coral",
             },
           ].map((link, i) => (

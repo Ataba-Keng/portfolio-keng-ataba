@@ -43,19 +43,19 @@ export default function Hero({ hero }: Props) {
           <div className="mt-9 flex flex-wrap items-center gap-4">
             <a
               href="#contact"
-              className="group inline-flex items-center gap-2 rounded-full bg-ink px-6 py-3 font-semibold text-cream shadow-[4px_4px_0_0] shadow-coral hover:shadow-[6px_6px_0_0] hover:shadow-violet hover:-translate-y-0.5 active:translate-y-0 transition-all duration-300 dark:bg-cream dark:text-ink"
+              className="group inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-full bg-ink px-5 py-3 text-sm font-semibold text-cream shadow-[4px_4px_0_0] shadow-coral transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[6px_6px_0_0] hover:shadow-violet active:translate-y-0 sm:flex-none sm:px-6 sm:text-base dark:bg-cream dark:text-ink"
             >
-              Me contacter
+              Parlons de votre projet
               <ArrowUpRight className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </a>
             <a
               href="/cv/Keng_ATABA_CV_ML_Engineer.pdf"
               target="_blank"
               rel="noopener noreferrer"
-              className="group inline-flex items-center gap-2 rounded-full border-2 border-ink/15 dark:border-cream/25 px-6 py-3 font-semibold hover:border-coral hover:text-coral transition-colors duration-300"
+              className="group inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-full border-2 border-ink/15 px-5 py-3 text-sm font-semibold transition-colors duration-300 hover:border-coral hover:text-coral sm:flex-none sm:px-6 sm:text-base dark:border-cream/25"
             >
               <DownloadIcon className="transition-transform duration-300 group-hover:translate-y-0.5" />
-              CV (PDF)
+              Télécharger mon CV
             </a>
             <a
               href={socials.github}
