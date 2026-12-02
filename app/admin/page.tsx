@@ -19,6 +19,7 @@ export default function AdminPage() {
   const [supabase] = useState(createClient);
   const [userEmail, setUserEmail] = useState<string | null>(null);
   const [email, setEmail] = useState(ADMIN_EMAIL);
+  const [password, setPassword] = useState("");
   const [message, setMessage] = useState("");
   const [content, setContent] = useState<PortfolioContent | null>(null);
   const [saving, setSaving] = useState(false);
@@ -44,15 +45,25 @@ export default function AdminPage() {
     return draft;
   });
 
-  async function sendMagicLink(e: React.FormEvent) {
+  async function signIn(e: React.FormEvent) {
     e.preventDefault();
     setMessage("");
     if (email.trim().toLowerCase() !== ADMIN_EMAIL) {
       setMessage("Cette adresse n’est pas autorisée à administrer le portfolio.");
       return;
     }
-    const { error } = await supabase.auth.signInWithOtp({ email: email.trim(), options: { emailRedirectTo: `${window.location.origin}/admin` } });
-    setMessage(error ? error.message : "Lien de connexion envoyé. Vérifie ta boîte email.");
+    const { error } = await supabase.auth.signInWithPassword({ email: email.trim(), password });
+    setMessage(error ? "Email ou mot de passe incorrect." : "");
+  }
+
+  async function resetPassword() {
+    setMessage("");
+    if (email.trim().toLowerCase() !== ADMIN_EMAIL) {
+      setMessage("Utilise l’adresse administrateur autorisée.");
+      return;
+    }
+    const { error } = await supabase.auth.resetPasswordForEmail(email.trim(), { redirectTo: `${window.location.origin}/admin` });
+    setMessage(error ? error.message : "Un email de réinitialisation a été envoyé.");
   }
 
   async function save() {
@@ -65,7 +76,7 @@ export default function AdminPage() {
   }
 
   if (!userEmail || !content) {
-    return <main className="min-h-screen bg-cream px-5 py-20 text-ink dark:bg-ink dark:text-cream"><div className="mx-auto max-w-md rounded-3xl border-2 border-ink/10 bg-white/60 p-8 dark:border-cream/15 dark:bg-ink-soft/70"><p className="text-sm font-semibold uppercase tracking-[0.2em] text-coral">Administration</p><h1 className="mt-3 font-display text-3xl font-extrabold">Gérer le portfolio<span className="text-coral">.</span></h1><p className="mt-4 text-sm leading-relaxed opacity-75">Connecte-toi avec l’adresse administrateur pour modifier le contenu publié.</p><form onSubmit={sendMagicLink} className="mt-8 space-y-4"><Field label="Email administrateur" value={email} onChange={setEmail} /><button className="w-full rounded-full bg-ink px-5 py-3 font-semibold text-cream hover:bg-coral dark:bg-cream dark:text-ink">Recevoir mon lien de connexion</button></form>{message && <p className="mt-5 rounded-xl border border-coral/40 bg-coral/10 p-3 text-sm">{message}</p>}<Link href="/" className="mt-6 inline-block text-sm font-semibold text-coral">← Retour au portfolio</Link></div></main>;
+    return <main className="min-h-screen bg-cream px-5 py-20 text-ink dark:bg-ink dark:text-cream"><div className="mx-auto max-w-md rounded-3xl border-2 border-ink/10 bg-white/60 p-8 dark:border-cream/15 dark:bg-ink-soft/70"><p className="text-sm font-semibold uppercase tracking-[0.2em] text-coral">Administration</p><h1 className="mt-3 font-display text-3xl font-extrabold">Gérer le portfolio<span className="text-coral">.</span></h1><p className="mt-4 text-sm leading-relaxed opacity-75">Connecte-toi avec ton adresse administrateur et ton mot de passe pour modifier le contenu publié.</p><form onSubmit={signIn} className="mt-8 space-y-4"><Field label="Email administrateur" value={email} onChange={setEmail} /><Field label="Mot de passe" value={password} onChange={setPassword} /><button className="w-full rounded-full bg-ink px-5 py-3 font-semibold text-cream hover:bg-coral dark:bg-cream dark:text-ink">Se connecter</button></form><button type="button" onClick={resetPassword} className="mt-4 text-sm font-semibold text-coral underline underline-offset-4">Mot de passe oublié ?</button>{message && <p className="mt-5 rounded-xl border border-coral/40 bg-coral/10 p-3 text-sm">{message}</p>}<Link href="/" className="mt-6 inline-block text-sm font-semibold text-coral">← Retour au portfolio</Link></div></main>;
   }
 
   return <main className="min-h-screen bg-cream px-5 py-10 text-ink dark:bg-ink dark:text-cream sm:px-8"><div className="mx-auto max-w-6xl"><header className="flex flex-wrap items-center justify-between gap-4"><div><p className="text-sm font-semibold uppercase tracking-[0.2em] text-coral">CMS Portfolio</p><h1 className="mt-2 font-display text-3xl font-extrabold sm:text-5xl">Modifier le site<span className="text-coral">.</span></h1></div><div className="flex gap-3"><Link href="/" className="rounded-full border-2 border-ink/15 px-4 py-2 text-sm font-semibold dark:border-cream/20">Voir le site</Link><button onClick={() => supabase.auth.signOut()} className="rounded-full bg-ink px-4 py-2 text-sm font-semibold text-cream dark:bg-cream dark:text-ink">Déconnexion</button></div></header>
