@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#17151f"/>
+  <circle cx="1010" cy="110" r="260" fill="#ff6b5f" opacity=".9"/>
+  <circle cx="1100" cy="570" r="220" fill="#8b6cff" opacity=".8"/>
+  <path d="M0 520C240 420 390 590 620 480S950 420 1200 510V630H0Z" fill="#f6f0e5" opacity=".08"/>
+  <text x="84" y="170" fill="#ff6b5f" font-family="Arial, sans-serif" font-size="28" font-weight="700" letter-spacing="5">ML &amp; DATA ENGINEER</text>
+  <text x="80" y="300" fill="#f6f0e5" font-family="Arial, sans-serif" font-size="86" font-weight="800">Kéng Ataba</text>
+  <text x="84" y="370" fill="#f6f0e5" opacity=".78" font-family="Arial, sans-serif" font-size="30">Pipelines data et modèles ML en production.</text>
+  <text x="84" y="548" fill="#f6f0e5" opacity=".6" font-family="Arial, sans-serif" font-size="22">CASABLANCA · MAROC</text>
+</svg>

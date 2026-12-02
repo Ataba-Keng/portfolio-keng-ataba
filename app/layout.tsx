@@ -15,9 +15,33 @@ const spaceGrotesk = Space_Grotesk({
 });
 
 export const metadata: Metadata = {
-  title: "Severin Kéng Ataba — ML & Data Engineer",
+  metadataBase: new URL("https://keng-ataba-portfolio.vercel.app"),
+  title: {
+    default: "Kéng Ataba — ML & Data Engineer freelance",
+    template: "%s | Kéng Ataba",
+  },
   description:
     "ML & Data Engineer freelance à Casablanca. Pipelines de données (AWS, Spark, Airflow, dbt, Kafka) et modèles ML en production, de l'ingestion au déploiement conteneurisé.",
+  keywords: ["ML Engineer", "Machine Learning", "Data Engineer", "freelance", "Casablanca", "Maroc", "AWS", "Spark", "Airflow", "MLOps"],
+  authors: [{ name: "Kéng Ataba" }],
+  creator: "Kéng Ataba",
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    locale: "fr_FR",
+    url: "/",
+    siteName: "Kéng Ataba — ML & Data Engineer",
+    title: "Kéng Ataba — ML & Data Engineer freelance",
+    description: "Pipelines data et modèles de Machine Learning en production, de l'ingestion au déploiement.",
+    images: [{ url: "/og-image.svg", width: 1200, height: 630, alt: "Kéng Ataba — ML & Data Engineer" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Kéng Ataba — ML & Data Engineer freelance",
+    description: "Pipelines data et modèles de Machine Learning en production.",
+    images: ["/og-image.svg"],
+  },
+  robots: { index: true, follow: true },
 };
 
 // Applique le thème avant le premier rendu pour éviter le flash
@@ -39,4 +63,3 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     </html>
   );
 }
-
