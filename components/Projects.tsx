@@ -59,10 +59,11 @@ export default function Projects({ projects }: { projects: Project[] }) {
                     setSelected(project);
                   }
                 }}
-                className={`group flex h-full cursor-pointer flex-col rounded-3xl border-2 border-ink/10 dark:border-cream/15 bg-white/50 dark:bg-ink-soft/60 p-6 sm:p-8 hover:-translate-y-1.5 hover:shadow-[8px_8px_0_0] transition-all duration-300 ${accentStyles[project.accent]}`}
+                className={`group relative flex h-full cursor-pointer flex-col overflow-hidden rounded-3xl border-2 border-ink/10 bg-white/60 p-6 shadow-[0_12px_30px_rgba(22,16,33,0.04)] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[8px_8px_0_0] dark:border-cream/15 dark:bg-ink-soft/60 sm:p-8 ${i === 0 ? "md:min-h-[20rem] md:p-10" : ""} ${accentStyles[project.accent]}`}
               >
+                {i === 0 && <span className="absolute right-6 top-6 rounded-full bg-coral/10 px-3 py-1 text-[0.65rem] font-bold uppercase tracking-[0.18em] text-coral">Projet phare</span>}
                 <div className="flex items-start justify-between gap-4">
-                  <h3 className="font-display text-lg font-bold leading-snug sm:text-xl">
+                  <h3 className={`max-w-[80%] font-display text-lg font-bold leading-snug sm:text-xl ${i === 0 ? "md:text-2xl" : ""}`}>
                     {project.title}
                   </h3>
                   <a

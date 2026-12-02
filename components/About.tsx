@@ -23,10 +23,10 @@ export default function About({ paragraphs, timeline }: Props) {
             </div>
           </Reveal>
 
-          <div className="space-y-4">
+          <div className="relative space-y-4 lg:before:absolute lg:before:bottom-5 lg:before:left-[-1.1rem] lg:before:top-5 lg:before:w-px lg:before:bg-gradient-to-b lg:before:from-violet lg:before:via-cyan lg:before:to-transparent">
             {timeline.map((item, i) => (
               <Reveal key={item.role} delay={150 + i * 100}>
-                <article className="group rounded-2xl border-2 border-ink/10 dark:border-cream/15 bg-white/50 dark:bg-ink-soft/60 p-5 hover:border-violet hover:-translate-y-1 hover:shadow-[6px_6px_0_0] hover:shadow-violet/30 transition-all duration-300">
+                <article className="group relative rounded-2xl border-2 border-ink/10 bg-white/60 p-5 shadow-[0_8px_24px_rgba(22,16,33,0.03)] transition-all duration-300 hover:-translate-y-1 hover:border-violet hover:shadow-[6px_6px_0_0] hover:shadow-violet/30 dark:border-cream/15 dark:bg-ink-soft/60 lg:before:absolute lg:before:left-[-1.42rem] lg:before:top-6 lg:before:h-2 lg:before:w-2 lg:before:rounded-full lg:before:bg-violet lg:before:ring-4 lg:before:ring-cream dark:lg:before:ring-ink">
                   <p className="text-xs font-semibold uppercase tracking-[0.15em] text-violet">
                     {item.period}
                   </p>

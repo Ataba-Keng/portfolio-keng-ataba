@@ -35,7 +35,7 @@ export default function Skills({ skillGroups }: { skillGroups: SkillGroup[] }) {
             return (
               <Reveal key={group.title} delay={i * 120}>
                 <article
-                  className={`h-full rounded-3xl border-2 border-ink/10 dark:border-cream/15 bg-white/50 dark:bg-ink-soft/60 p-6 sm:p-7 hover:-translate-y-1.5 hover:shadow-[8px_8px_0_0] transition-all duration-300 ${a.border}`}
+                  className={`h-full rounded-3xl border-2 border-ink/10 bg-white/60 p-6 shadow-[0_12px_30px_rgba(22,16,33,0.04)] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[8px_8px_0_0] dark:border-cream/15 dark:bg-ink-soft/60 sm:p-7 ${a.border} ${group.title.toLowerCase().includes("ml") ? "ring-2 ring-violet/15" : ""}`}
                 >
                   <h3 className={`font-display text-base font-bold uppercase tracking-wide ${a.title}`}>
                     {group.title}
