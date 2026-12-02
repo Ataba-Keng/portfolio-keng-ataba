@@ -48,20 +48,6 @@ html {
 
 body {
   font-family: var(--font-body);
-  overflow-x: hidden;
-  background-image:
-    radial-gradient(circle at 8% 12%, color-mix(in srgb, var(--color-coral) 9%, transparent), transparent 28rem),
-    radial-gradient(circle at 92% 38%, color-mix(in srgb, var(--color-violet) 8%, transparent), transparent 30rem);
-}
-
-a,
-button {
-  -webkit-tap-highlight-color: transparent;
-}
-
-:focus-visible {
-  outline: 3px solid var(--color-coral);
-  outline-offset: 4px;
 }
 
 ::selection {
@@ -119,12 +105,3 @@ button {
   transform-origin: left;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-  }
-}
