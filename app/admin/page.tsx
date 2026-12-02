@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
 import type { PortfolioContent, Project, SkillGroup } from "@/lib/types";
 
-const ADMIN_EMAIL = "kengataba@yahoo.com";
+const ADMIN_EMAIL = "atabakengpro@gmail.com";
 const blankProject: Project = { title: "Nouveau projet", description: "", metric: "", stack: [], repo: "https://github.com/", accent: "violet" };
 const blankGroup: SkillGroup = { title: "Nouveau groupe", accent: "violet", skills: [] };
 
