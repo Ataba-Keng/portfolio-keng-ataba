@@ -4,6 +4,9 @@ import { createClient } from "@/lib/supabase/server";
 
 const fallback: PortfolioContent = {
   hero: {
+    eyebrow: "ML & Data Engineer · Freelance — Casablanca, Maroc",
+    title: "Kéng Ataba",
+    description: "Deux ans à faire tourner des pipelines et des modèles en production — pas seulement en notebook. De l’ingestion (AWS, Spark, Airflow, dbt, Kafka) jusqu’à l’inférence, avec des résultats chiffrés à la clé.",
     stats: [
       { value: "50 000+", label: "transactions/jour ingérées" },
       { value: "99,8 %", label: "disponibilité en production" },
@@ -12,6 +15,12 @@ const fallback: PortfolioContent = {
     ],
   },
   about: {
+    paragraphs: [
+      "Ingénieur ML & Data freelance basé à Casablanca. J’ai un Bac+5 en IA & Big Data (ISGA Marrakech, 2019-2024) et deux ans d’expérience où mes modèles et mes pipelines ont tourné en production, avec des métriques pour le prouver.",
+      "Je construis la chaîne complète : ingestion (REST APIs, Kafka), orchestration (Airflow), transformation (dbt, Spark), stockage (S3, MinIO, PostgreSQL) — puis la couche ML par-dessus, de l’entraînement au déploiement conteneurisé.",
+      "Mon approche est orientée production : des métriques propres et vérifiées (pas de data leakage, pas de sur-apprentissage maquillé), des pipelines qui tiennent, et chaque projet documenté pour montrer la démarche.",
+      "Disponible immédiatement pour des missions freelance.",
+    ],
     timeline: [
       { period: "Fév. 2025 — aujourd’hui", role: "Ingénieur ML & Data — Freelance", detail: "Data Lake AWS S3 architecture via Terraform (gouvernance Bronze/Silver, −20 % de coûts, RGPD pour 15+ équipes). Pipelines d’ingestion Python sur REST APIs : 50 000+ transactions financières/jour, 99,8 % de disponibilité, zéro perte de données. Pipelines dbt : latence analytique −35 %, reporting temps réel pour 20+ analystes BI." },
       { period: "Mars — Juil. 2024", role: "Ingénieur ML (PFE) — ENSIAS, Rabat", detail: "Pipeline ETL bout-en-bout sur 400+ dossiers médicaux (Airflow, Docker). Modèle CatBoost entraîné : 85 % de précision (+12 points vs baseline), API Flask conteneurisée pour le scoring, < 100 ms de temps de réponse." },

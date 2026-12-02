@@ -17,9 +17,13 @@ export type SkillGroup = {
 
 export type PortfolioContent = {
   hero: {
+    eyebrow: string;
+    title: string;
+    description: string;
     stats: { value: string; label: string }[];
   };
   about: {
+    paragraphs: string[];
     timeline: { period: string; role: string; detail: string }[];
   };
   projects: Project[];

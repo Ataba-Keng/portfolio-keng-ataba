@@ -14,8 +14,8 @@ export default async function Home() {
     <>
       <Navbar />
       <main className="flex-1">
-        <Hero stats={content.hero.stats} />
-        <About timeline={content.about.timeline} />
+        <Hero hero={content.hero} />
+        <About paragraphs={content.about.paragraphs} timeline={content.about.timeline} />
         <Projects projects={content.projects} />
         <Skills skillGroups={content.skillGroups} />
         <Contact socials={content.socials} />

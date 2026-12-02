@@ -2,9 +2,9 @@ import Reveal from "./Reveal";
 import { ArrowUpRight, DownloadIcon, GitHubIcon } from "./icons";
 import { marqueeItems, socials } from "@/lib/data";
 
-type Props = { stats: { value: string; label: string }[] };
+type Props = { hero: { eyebrow: string; title: string; description: string; stats: { value: string; label: string }[] } };
 
-export default function Hero({ stats }: Props) {
+export default function Hero({ hero }: Props) {
   return (
     <section id="top" className="relative overflow-hidden pt-36 pb-16 sm:pt-44">
       {/* Blobs décoratifs */}
@@ -21,24 +21,21 @@ export default function Hero({ stats }: Props) {
         <Reveal>
           <p className="mb-5 inline-flex items-center gap-2 rounded-full border-2 border-ink/10 dark:border-cream/15 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.2em] sm:text-sm">
             <span className="h-2 w-2 rounded-full bg-coral animate-pulse" />
-            ML &amp; Data Engineer · Freelance — Casablanca, Maroc
+            {hero.eyebrow}
           </p>
         </Reveal>
 
         <Reveal delay={100}>
           <h1 className="font-display text-[2.6rem] leading-[1.05] font-extrabold uppercase tracking-tight sm:text-7xl lg:text-8xl">
             <span className="bg-gradient-to-r from-coral via-rose to-violet bg-clip-text text-transparent">
-              Kéng Ataba
+              {hero.title}
             </span>
           </h1>
         </Reveal>
 
         <Reveal delay={200}>
           <p className="mt-7 max-w-2xl text-lg leading-relaxed sm:text-xl">
-            Deux ans à faire tourner des pipelines et des modèles{" "}
-            <strong className="font-semibold text-coral">en production</strong> — pas
-            seulement en notebook. De l&apos;ingestion (AWS, Spark, Airflow, dbt,
-            Kafka) jusqu&apos;à l&apos;inférence, avec des résultats chiffrés à la clé.
+            {hero.description}
           </p>
         </Reveal>
 
@@ -74,7 +71,7 @@ export default function Hero({ stats }: Props) {
 
         <Reveal delay={400}>
           <dl className="mt-16 grid grid-cols-2 gap-4 lg:grid-cols-4">
-            {stats.map((stat) => (
+            {hero.stats.map((stat) => (
               <div
                 key={stat.label}
                 className="rounded-2xl border-2 border-ink/10 dark:border-cream/15 bg-white/50 dark:bg-ink-soft/60 p-4 hover:border-coral hover:-translate-y-1 transition-all duration-300"

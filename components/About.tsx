@@ -1,8 +1,8 @@
 import Reveal from "./Reveal";
 
-type Props = { timeline: { period: string; role: string; detail: string }[] };
+type Props = { paragraphs: string[]; timeline: { period: string; role: string; detail: string }[] };
 
-export default function About({ timeline }: Props) {
+export default function About({ paragraphs, timeline }: Props) {
   return (
     <section id="a-propos" className="scroll-mt-24 py-24">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
@@ -15,27 +15,11 @@ export default function About({ timeline }: Props) {
         <div className="mt-10 grid gap-10 lg:grid-cols-[1.1fr_1fr] lg:gap-14">
           <Reveal delay={100}>
             <div className="space-y-5 text-base leading-relaxed sm:text-lg">
-              <p>
-                Ingénieur ML &amp; Data freelance basé à Casablanca. J&apos;ai un
-                Bac+5 en IA &amp; Big Data (ISGA Marrakech, 2019-2024) et deux ans
-                d&apos;expérience où mes modèles et mes pipelines ont tourné en
-                production, avec des métriques pour le prouver.
-              </p>
-              <p>
-                Je construis la chaîne complète : ingestion (REST APIs, Kafka),
-                orchestration (Airflow), transformation (dbt, Spark), stockage
-                (S3, MinIO, PostgreSQL) — puis la couche ML par-dessus, de
-                l&apos;entraînement au déploiement conteneurisé.
-              </p>
-              <p>
-                Mon approche est orientée production : des métriques propres et
-                vérifiées (pas de data leakage, pas de sur-apprentissage
-                maquillé), des pipelines qui tiennent, et chaque projet
-                documenté pour montrer la démarche.
-              </p>
-              <p className="font-semibold">
-                Disponible immédiatement pour des missions freelance.
-              </p>
+              {paragraphs.map((paragraph, index) => (
+                <p key={`${index}-${paragraph.slice(0, 12)}`} className={index === paragraphs.length - 1 ? "font-semibold" : undefined}>
+                  {paragraph}
+                </p>
+              ))}
             </div>
           </Reveal>
 
