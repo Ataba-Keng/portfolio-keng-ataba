@@ -2,14 +2,9 @@ import Reveal from "./Reveal";
 import { ArrowUpRight, DownloadIcon, GitHubIcon } from "./icons";
 import { marqueeItems, socials } from "@/lib/data";
 
-const stats = [
-  { value: "50 000+", label: "transactions/jour ingérées" },
-  { value: "99,8 %", label: "disponibilité en production" },
-  { value: "−20 %", label: "coûts de stockage cloud" },
-  { value: "85 %", label: "précision modèle médical" },
-];
+type Props = { stats: { value: string; label: string }[] };
 
-export default function Hero() {
+export default function Hero({ stats }: Props) {
   return (
     <section id="top" className="relative overflow-hidden pt-36 pb-16 sm:pt-44">
       {/* Blobs décoratifs */}

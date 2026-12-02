@@ -1,8 +1,8 @@
 import Reveal from "./Reveal";
 import { GitHubIcon, LinkedInIcon, MailIcon } from "./icons";
-import { socials } from "@/lib/data";
+type Socials = { email: string; github: string; linkedin: string; phone: string };
 
-export default function Contact() {
+export default function Contact({ socials }: { socials: Socials }) {
   return (
     <section id="contact" className="scroll-mt-24 py-24">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">

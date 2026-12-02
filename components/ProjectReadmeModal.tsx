@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { GitHubIcon } from "./icons";
-import type { Project } from "@/lib/data";
+import type { Project } from "@/lib/types";
 import {
   assembleLang,
   fetchReadme,

@@ -1,5 +1,5 @@
 import Reveal from "./Reveal";
-import { skillGroups } from "@/lib/data";
+import type { SkillGroup } from "@/lib/types";
 
 const accents: Record<string, { border: string; chip: string; title: string }> = {
   coral: {
@@ -19,7 +19,7 @@ const accents: Record<string, { border: string; chip: string; title: string }> =
   },
 };
 
-export default function Skills() {
+export default function Skills({ skillGroups }: { skillGroups: SkillGroup[] }) {
   return (
     <section id="competences" className="scroll-mt-24 py-24">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">

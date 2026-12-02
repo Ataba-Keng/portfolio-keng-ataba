@@ -4,7 +4,7 @@ import { useState } from "react";
 import Reveal from "./Reveal";
 import ProjectReadmeModal from "./ProjectReadmeModal";
 import { ArrowUpRight, GitHubIcon } from "./icons";
-import { projects, type Project } from "@/lib/data";
+import type { Project } from "@/lib/types";
 
 const accentStyles: Record<Project["accent"], string> = {
   coral: "hover:border-coral hover:shadow-coral/30",
@@ -22,7 +22,7 @@ const accentText: Record<Project["accent"], string> = {
   rose: "text-rose",
 };
 
-export default function Projects() {
+export default function Projects({ projects }: { projects: Project[] }) {
   const [selected, setSelected] = useState<Project | null>(null);
 
   return (
