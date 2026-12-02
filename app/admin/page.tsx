@@ -20,6 +20,8 @@ export default function AdminPage() {
   const [userEmail, setUserEmail] = useState<string | null>(null);
   const [email, setEmail] = useState(ADMIN_EMAIL);
   const [password, setPassword] = useState("");
+  const [newPassword, setNewPassword] = useState("");
+  const [newPasswordConfirmation, setNewPasswordConfirmation] = useState("");
   const [message, setMessage] = useState("");
   const [content, setContent] = useState<PortfolioContent | null>(null);
   const [saving, setSaving] = useState(false);
@@ -66,6 +68,28 @@ export default function AdminPage() {
     setMessage(error ? error.message : "Un email de réinitialisation a été envoyé.");
   }
 
+  async function changePassword(e: React.FormEvent) {
+    e.preventDefault();
+    setMessage("");
+    if (newPassword.length < 8) {
+      setMessage("Le nouveau mot de passe doit contenir au moins 8 caractères.");
+      return;
+    }
+    if (newPassword !== newPasswordConfirmation) {
+      setMessage("Les deux nouveaux mots de passe ne correspondent pas.");
+      return;
+    }
+    const { error } = await supabase.auth.updateUser({ password: newPassword });
+    if (error) {
+      setMessage(error.message);
+      return;
+    }
+    setPassword("");
+    setNewPassword("");
+    setNewPasswordConfirmation("");
+    setMessage("Mot de passe mis à jour avec succès.");
+  }
+
   async function save() {
     if (!content) return;
     setSaving(true);
@@ -82,6 +106,7 @@ export default function AdminPage() {
   return <main className="min-h-screen bg-cream px-5 py-10 text-ink dark:bg-ink dark:text-cream sm:px-8"><div className="mx-auto max-w-6xl"><header className="flex flex-wrap items-center justify-between gap-4"><div><p className="text-sm font-semibold uppercase tracking-[0.2em] text-coral">CMS Portfolio</p><h1 className="mt-2 font-display text-3xl font-extrabold sm:text-5xl">Modifier le site<span className="text-coral">.</span></h1></div><div className="flex gap-3"><Link href="/" className="rounded-full border-2 border-ink/15 px-4 py-2 text-sm font-semibold dark:border-cream/20">Voir le site</Link><button onClick={() => supabase.auth.signOut()} className="rounded-full bg-ink px-4 py-2 text-sm font-semibold text-cream dark:bg-cream dark:text-ink">Déconnexion</button></div></header>
       <div className="mt-8 flex items-center justify-between gap-4 rounded-2xl border-2 border-coral/30 bg-coral/10 p-4"><p className="text-sm">Connecté en tant que <strong>{userEmail}</strong>. Les modifications sont publiques après enregistrement.</p><button onClick={save} disabled={saving} className="shrink-0 rounded-full bg-coral px-5 py-2.5 text-sm font-bold text-cream disabled:opacity-50">{saving ? "Publication…" : "Publier"}</button></div>
       {message && <p className="mt-4 rounded-xl border border-cyan/40 bg-cyan/10 p-3 text-sm">{message}</p>}
+      <EditorCard title="Sécurité du compte"><form onSubmit={changePassword} className="grid gap-4 md:grid-cols-3 md:items-end"><Field label="Nouveau mot de passe" value={newPassword} onChange={setNewPassword} /><Field label="Confirmer le mot de passe" value={newPasswordConfirmation} onChange={setNewPasswordConfirmation} /><button className="rounded-full bg-ink px-5 py-2.5 text-sm font-bold text-cream hover:bg-coral dark:bg-cream dark:text-ink">Changer le mot de passe</button></form><p className="mt-3 text-xs opacity-65">Minimum 8 caractères. Le mot de passe est transmis directement à Supabase et n’est pas sauvegardé dans le code.</p></EditorCard>
       <EditorCard title="Texte principal du hero"><div className="space-y-4"><Field label="Badge / positionnement" value={content.hero.eyebrow} onChange={(v) => update((d) => { d.hero.eyebrow = v; })} /><Field label="Titre principal" value={content.hero.title} onChange={(v) => update((d) => { d.hero.title = v; })} /><Field label="Texte d’introduction" value={content.hero.description} multiline onChange={(v) => update((d) => { d.hero.description = v; })} /></div></EditorCard>
       <section className="mt-8 grid gap-6 lg:grid-cols-2">
         <EditorCard title="Statistiques du hero"><div className="space-y-4">{content.hero.stats.map((stat, i) => <div key={i} className="grid gap-3 rounded-2xl border border-ink/10 p-4 dark:border-cream/15 sm:grid-cols-[0.4fr_1fr_auto]"><Field label="Valeur" value={stat.value} onChange={(v) => update((d) => { d.hero.stats[i].value = v; })} /><Field label="Libellé" value={stat.label} onChange={(v) => update((d) => { d.hero.stats[i].label = v; })} /><button onClick={() => update((d) => { d.hero.stats.splice(i, 1); })} className="self-end rounded-full border border-coral px-3 py-2 text-xs font-bold text-coral">Supprimer</button></div>)}<button onClick={() => update((d) => { d.hero.stats.push({ value: "", label: "" }); })} className="text-sm font-bold text-coral">+ Ajouter une statistique</button></div></EditorCard>
